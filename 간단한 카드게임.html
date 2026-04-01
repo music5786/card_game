@@ -27,11 +27,11 @@ body { background-color: black; margin: 0; height: 100vh; display: flex; justify
 </style>
 
 <script>
-let playerHP=100, monsterHP=200, df=1, monsterAG=0, monsterAGInterval, magic=["","",""], deck=[], monsterNextReduce=0;
+let playerHP=200, monsterHP=200, df=1, monsterAG=0, monsterAGInterval, magic=["","",""], deck=[], monsterNextReduce=0;
 
 function addLog(msg){ const log=document.getElementById("logContainer"); if(log){ const div=document.createElement("div"); div.innerText=msg; log.appendChild(div); log.scrollTop=log.scrollHeight; } }
 
-function updateHP(){ document.getElementById("playerHP").style.width=(playerHP/100*100)+"%"; document.getElementById("monsterHP").style.width=(monsterHP/200*100)+"%"; checkWinLose(); }
+function updateHP(){ document.getElementById("playerHP").style.width=(playerHP/200*100)+"%"; document.getElementById("monsterHP").style.width=(monsterHP/200*100)+"%"; checkWinLose(); }
 function checkWinLose(){ if(playerHP<=0) openEndPopup("패배! 😢"); else if(monsterHP<=0) openEndPopup("승리! 🎉"); }
 function openEndPopup(msg){ clearInterval(monsterAGInterval); let popup=document.getElementById("pausePopup"); if(!popup){ popup=document.createElement("div"); popup.id="pausePopup"; document.body.appendChild(popup); } popup.innerHTML=`<div>${msg}</div><button id="titleButton" onclick="goTitle()">타이틀</button>`; popup.style.display="block"; }
 
